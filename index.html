@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雲端 VM 偵察報告 · grok-bot-vm-534033869</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--fg:#e6e8ee;--mut:#8b93a7;--acc:#6ea8fe;--ok:#4cc38a;--warn:#f5a524;--bad:#f0616d;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media (prefers-color-scheme: light){:root{--bg:#f7f8fa;--panel:#fff;--line:#e3e6ec;--fg:#1b1f29;--mut:#5d6678;--acc:#1f6feb}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,"PingFang TC","Noto Sans TC",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 28px 80px}
+header h1{font-size:28px;margin:0 0 4px;letter-spacing:.2px}
+header .sub{color:var(--mut);font-family:var(--mono);font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 8px}
+nav a{font-size:13px;color:var(--mut);text-decoration:none;border:1px solid var(--line);padding:3px 10px;border-radius:99px}
+nav a:hover{color:var(--fg);border-color:var(--acc)}
+h2{font-size:19px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;margin:22px 0 8px;color:var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile .k{font-size:12px;color:var(--mut)}
+.tile .v{font-size:20px;font-weight:650;margin-top:2px}
+.tile .d{font-size:12px;color:var(--mut);margin-top:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.verdict{border-left:4px solid var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+td.m,code,.m{font-family:var(--mono);font-size:13px}
+code{background:rgba(127,127,127,.12);padding:1px 5px;border-radius:4px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;font:12.5px/1.55 var(--mono)}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin:1px 2px 1px 0}
+.b-ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.b-warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.b-bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.mut{color:var(--mut)}
+ul{margin:6px 0;padding-left:22px}
+.flow{font-family:var(--mono);font-size:13px;white-space:pre;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+footer{margin-top:60px;color:var(--mut);font-size:12.5px}
+</style>
+</head>
+<body><div class="wrap">
+
+<header>
+  <h1>雲端 VM 偵察報告</h1>
+  <div class="sub">grok-bot-vm-534033869 · 資料蒐集時間 2026-12-20 15:38–15:45 (Asia/Taipei) · 由 herdr 分頁 t46 / t49 內以 box 使用者 (具 sudo) 執行</div>
+</header>
+
+<nav>
+  <a href="#verdict">結論</a><a href="#cloud">雲端與地點</a><a href="#hw">硬體</a><a href="#storage">儲存</a>
+  <a href="#net">網路與出口</a><a href="#ports">通訊埠</a><a href="#arch">平台架構</a><a href="#agents">AI Agent</a><a href="#routines">Routines</a><a href="#skills">Skills/連接器</a><a href="#browser">瀏覽器</a><a href="#history">使用紀錄</a><a href="#proc">程序</a>
+  <a href="#sw">軟體</a><a href="#access">連入方式</a><a href="#sec">安全觀察</a><a href="#perf">效能實測</a><a href="#method">方法與限制</a>
+</nav>
+
+<div class="tiles">
+  <div class="tile"><div class="k">雲端 / 區域</div><div class="v">AWS us-east-1</div><div class="d">美國維吉尼亞州 Ashburn</div></div>
+  <div class="tile"><div class="k">產品</div><div class="v">xAI Grok Bot</div><div class="d">「Bot's cloud computer」，叢集 gb-use1-v93y</div></div>
+  <div class="tile"><div class="k">虛擬化</div><div class="v">KVM microVM</div><div class="d">Firecracker 型，「anyrun」runtime</div></div>
+  <div class="tile"><div class="k">CPU</div><div class="v">8 vCPU</div><div class="d">Intel Xeon 第 5 代 (Emerald Rapids) 2.4 GHz</div></div>
+  <div class="tile"><div class="k">記憶體</div><div class="v">16 GiB</div><div class="d">無 swap，有 virtio-balloon</div></div>
+  <div class="tile"><div class="k">磁碟</div><div class="v">3 × 128 GB</div><div class="d">virtio，根目錄已用 5.6 GB</div></div>
+  <div class="tile"><div class="k">作業系統</div><div class="v">Debian 13.8</div><div class="d">trixie · kernel 6.12.115+</div></div>
+  <div class="tile"><div class="k">公網 IP</div><div class="v">無</div><div class="d">NAT 172.30.0.2 → 規則式出口代理</div></div>
+</div>
+
+<h2 id="verdict">一、結論</h2>
+<div class="card verdict">
+<p>這台不是一般自己開的 EC2，而是 <b>xAI「Grok Bot」產品給每位使用者配的雲端電腦</b>。底層是 <b>AWS us-east-1（北維吉尼亞 Ashburn）</b>上的 <b>Firecracker 型 KVM microVM</b>，由一套叫 <b>Sand</b> 的平台管理（sand-host、sand-supervisor、sand-egress-tunnel 等）。它的開機與編排層看起來借用了 <b>Cursor 的 Background Agent 基礎設施</b>，證據有 kernel 參數 <code>anyrun.*</code>、<code>/pod-daemon</code>、<code>/run/cursor/api.sock</code>、<code>cursor-agent-store-fuse</code>（連到 <code>api2.cursor.sh</code>）和 <code>/usr/local/lib/cursor-agent</code>。</p>
+<p>機器本身是 8 vCPU / 16 GiB / 3 顆 128 GB virtio 磁碟，裝了一整套給 AI agent 操作的桌面環境：兩組 Xvfb 1920×1200、XFCE、x11vnc + noVNC、Google Chrome 157、LibreOffice、Python/Node/Bun/Go/Rust。它<b>沒有公網 IP</b>，出站流量都先經過 DNS 假 IP（198.18.0.0/15）攔截，再由規則式代理決定出口，所以不同測 IP 的網站會看到完全不同的來源（AWS、Fastly、甚至台灣 HiNet）。</p>
+<p>機器上跑的 AI agent 是 Grok Bot 的 <b>「小葵 · 數位女僕」</b>（harness=temporal）。模型推論在 xAI/Cursor 的伺服器端，VM 只負責「手腳」：exec-daemon 提供 Shell、Computer-use（螢幕 1280×800）、MCP meta-tool；資料和設定放在 <code>~/sand-data</code>，並同步到雲端 agent store。agent 已接上 <b>Gmail、Google Calendar、Google Drive</b> 三個 MCP 連接器，有約 <b>60 個 managed skills</b>，有自己的信箱 <code>xiaokui-maid@mail.grokbot.com</code>，也建了 <b>6 個以上的 routine</b>（晨間簡報、新聞簡報、收據整理等）。此外，你自己裝的 <b>pi coding agent 1.5.2</b> 放在 <code>~/.pi</code>，還沒登入。</p>
+<p>目前唯一由你自己建的入口，是你設定的 <b>autossh 反向通道</b>：VM 連到 <code>36.231.115.66:22</code>，在那台機器上開 <code>:2200</code> 轉到 VM 內 dropbear <code>127.0.0.1:2022</code>。</p>
+</div>
+
+<h2 id="cloud">二、雲端供應商與地理位置</h2>
+<table>
+<tr><th>證據</th><th>觀察值</th><th>推論</th></tr>
+<tr><td>平台環境變數</td><td class="m">SAND_BOX_CLUSTER=gb-use1-v93y</td><td>gb = Grok Bot，use1 = us-east-1</td></tr>
+<tr><td>出口 IP (ip-api / checkip.amazonaws / 首輪)</td><td class="m">3.89.156.250 · 54.152.70.130 · 52.2.30.89</td><td>都是 AWS EC2 us-east-1，Ashburn VA，而且每次連線不同 → NAT 出口池</td></tr>
+<tr><td>長連線對象</td><td class="m">34.225.159.174:443 · 52.21.130.202:443 · 3.92.129.183:443</td><td>都是 ec2-*.compute-1.amazonaws.com，由 sand-host 維持 → 控制面在同一區</td></tr>
+<tr><td>Cloudflare trace</td><td class="m">colo=IAD</td><td>出口就在華盛頓特區機場附近的 PoP（Ashburn 一帶）</td></tr>
+<tr><td>延遲</td><td class="m">TLS 握手 google 21 ms、cloudflare 20 ms、aws.amazon.com 970 ms</td><td>跟美東主幹很近</td></tr>
+<tr><td>雲端 metadata (169.254.169.254 / GCP / Azure / OCI)</td><td>全部沒有回應</td><td>microVM 被隔離，客體看不到 EC2 IMDS</td></tr>
+<tr><td>DMI / SMBIOS</td><td>/sys/class/dmi 為空，dmidecode 無輸出</td><td>Firecracker 不提供 SMBIOS，這是典型特徵</td></tr>
+<tr><td>系統時區</td><td class="m">Asia/Taipei</td><td>依使用者設定 (settings.json userTimeZone)，跟機房位置無關</td></tr>
+</table>
+<p class="mut">補充：VM 活了 1 天 17 小時（2026-12-18 22:03 開機）；平台記錄的 box 建立時間是 <span class="m">SAND_BOX_CREATED_AT_MS=1797185427577</span>（約 2026-12-13 18:50 UTC）。所以 VM 會重開，但資料盤 <code>/mnt/bot</code> 會保留。</p>
+
+<h2 id="hw">三、硬體配備</h2>
+<div class="grid2">
+<div class="card">
+<h3>CPU</h3>
+<table>
+<tr><td>型號字串</td><td class="m">Intel(R) Xeon(R) Processor（被 hypervisor 遮蔽）</td></tr>
+<tr><td>Family / Model / Stepping</td><td class="m">6 / 207 (0xCF) / 2 → <b>Emerald Rapids</b>（第 5 代 Xeon Scalable）</td></tr>
+<tr><td>vCPU</td><td class="m">8（1 socket × 8 cores，無 SMT）</td></tr>
+<tr><td>時脈</td><td class="m">2400 MHz（BogoMIPS 4800）</td></tr>
+<tr><td>快取</td><td class="m">L1d 384 KiB · L1i 256 KiB · L2 16 MiB (2 MiB/核) · L3 320 MiB</td></tr>
+<tr><td>擴充指令</td><td>AVX-512 (F/DQ/BW/VL/VNNI/BF16/FP16/VBMI2…)、<b>AMX</b> (bf16/tile/int8)、AVX-VNNI、SHA-NI、VAES、GFNI</td></tr>
+<tr><td>巢狀虛擬化</td><td>關閉（<code>clearcpuid=vmx,svm</code>，<code>kvm.enable_virt_at_load=0</code>）</td></tr>
+<tr><td>微碼</td><td class="m">0x1（虛擬值）</td></tr>
+</table>
+<p class="mut">320 MiB L3 對應 Xeon Platinum 8592+ 等級的實體晶片。AWS 用這代 CPU 的是 *7i / i7ie 系列的 metal 主機，microVM 再從中切出 8 vCPU。</p>
+</div>
+<div class="card">
+<h3>記憶體、裝置、虛擬化</h3>
+<table>
+<tr><td>RAM</td><td class="m">16,386,408 kB (15 GiB)，已用 1.7 GiB</td></tr>
+<tr><td>Swap</td><td class="m">0（<code>SWAP_SIZE_MB=0</code>）</td></tr>
+<tr><td>Balloon</td><td class="m">virtio_balloon：「Out of puff!」→ 主機有超賣、會回收記憶體</td></tr>
+<tr><td>Hypervisor</td><td class="m">KVM，full virtualization</td></tr>
+<tr><td>VMM 特徵</td><td><code>reboot=k panic=1 i8042.noaux i8042.nomux i8042.dumbkbd console=ttyS0</code>：這組參數是 Firecracker 的預設開機參數</td></tr>
+<tr><td>Runtime</td><td><code>anyrun.guest_control_ports=lockdown</code>；PID 1 是 <code>tini</code>，不是 systemd</td></tr>
+<tr><td>PCI</td><td class="m">8 個裝置 00:00.0–00:07.0（沒有 lspci，推測是 virtio-net / blk / balloon / vsock）</td></tr>
+<tr><td>GPU</td><td>無（沒有 nvidia-smi，畫面用 Xvfb 軟體算繪）</td></tr>
+<tr><td>時鐘</td><td class="m">clocksource=kvm-clock, tsc=unstable</td></tr>
+</table>
+</div>
+</div>
+
+<h2 id="storage">四、儲存</h2>
+<table>
+<tr><th>裝置</th><th>大小</th><th>Label / UUID</th><th>掛載</th><th>用途</th></tr>
+<tr><td class="m">vdc</td><td>128 G</td><td class="m">rootar-v4 / 0000…0004</td><td class="m">/ (ext4)</td><td>系統映像，來自靜態快照 <span class="m">sand-box-f5a862db17aa-amd64.block_v1</span>；已用 5.6 G</td></tr>
+<tr><td class="m">vdb</td><td>128 G</td><td class="m">29cc52ad-…</td><td class="m">/mnt/bot、/home/box、/workspace</td><td>使用者資料盤（SAND_BOX_USER_DATA_DRIVE），會保存；已用 501 M</td></tr>
+<tr><td class="m">vda</td><td>128 G</td><td class="m">4b071bb4-…</td><td>未掛載</td><td>備用 / 快照層</td></tr>
+<tr><td class="m">fuse</td><td>—</td><td class="m">cursor-agent-store</td><td class="m">/cursor/stores</td><td>agent 狀態同步，後端是 api2.cursor.sh</td></tr>
+</table>
+<p class="mut">home 目錄裡最大的是 chrome-profile 292 MB 和 .pi 162 MB（pi agent）。</p>
+
+<h2 id="net">五、網路與出口路由</h2>
+<div class="flow">VM enp0s3 172.30.0.2/24 ──► 閘道 172.30.0.1 (host / pod 側)
+DNS 198.18.0.53 → 所有網域都解析成 198.18.128.x (fake-IP)
+   └─► runner-egress-proxy 依規則挑出口：
+        • AWS NAT 池     (3.89.156.250 / 54.152.70.130 / 52.2.30.89 …)  ← ip-api、checkip.amazonaws
+        • Fastly 代理池  (94.192.72.x、2a04:4e41:80::/48 IPv6)          ← ipify、ifconfig.me/co、Cloudflare
+        • 台灣 HiNet     (114.36.16.4，板橋，AS3462)                   ← ipinfo.io
+sand-egress-tunnel (ws :8790 / CONNECT :8791)：規則是 grok-sandbox.com 直連，其餘都送 relay
+docker0 172.17.0.1/16 存在但沒有 docker 指令，介面是 DOWN</div>
+<table>
+<tr><th>查詢服務</th><th>看到的來源 IP</th><th>歸屬</th></tr>
+<tr><td>ip-api.com (http)</td><td class="m">3.89.156.250 / 54.152.70.130</td><td>AWS EC2 us-east-1</td></tr>
+<tr><td>checkip.amazonaws.com</td><td class="m">52.2.30.89</td><td>AWS EC2 us-east-1</td></tr>
+<tr><td>api.ipify.org</td><td class="m">94.192.72.0 / .2</td><td>Fastly AS394192 (proxy=true)</td></tr>
+<tr><td>ifconfig.me / ifconfig.co / api64.ipify</td><td class="m">2a04:4e41:80:…</td><td>Fastly 4e41（Washington DC）</td></tr>
+<tr><td>cloudflare cdn-cgi/trace</td><td class="m">2a04:4e41:80:…</td><td>colo=IAD</td></tr>
+<tr><td>ipinfo.io</td><td class="m">114.36.16.4</td><td>中華電信 HiNet，板橋 (dynamic-ip)</td></tr>
+</table>
+<p>平台程式裡的 <code>sand-egress-timezone.mjs</code> 拿 <b>ipwho.is 與 ipinfo.io</b> 判斷「出口地理位置」，再讓瀏覽器的時區和語系跟著出口位置走；另外還有 <code>sand-fingerprint-profiles</code>、<code>sand-ua-governor</code>、<code>sand-locale-consistency</code>。所以 ipinfo 顯示台灣 HiNet，很可能是平台刻意把「地理查詢」導向貼近使用者的出口（owner_geo），讓瀏覽器指紋看起來一致。這<b>不代表</b> VM 在台灣。你 Mac 現在的出口是 36.231.70.42，跟 114.36.16.4 不同，所以這個出口不是經過你這台 Mac 出去的。</p>
+<p class="mut">環境裡沒有 ping、traceroute、iptables、resolvectl；<code>nft list ruleset</code> 是空的，表示過濾都做在 VM 外面的 host 側。</p>
+
+<h2 id="ports">六、監聽中的通訊埠</h2>
+<p>VM 沒有公網 IP，下表綁在 <code>0.0.0.0</code> 的埠只有閘道 172.30.0.1（平台主機）連得到；實際已建立的連線也全部來自 172.30.0.1。</p>
+<table>
+<tr><th>埠</th><th>綁定</th><th>程序</th><th>用途 / 回應</th><th></th></tr>
+<tr><td class="m">1337</td><td class="m">*</td><td>node /exec-daemon/index.js</td><td>主要 exec daemon（agent 下指令、檔案、computer-use），HTTP 404</td><td><span class="tag">平台</span></td></tr>
+<tr><td class="m">1338</td><td class="m">*</td><td>同上</td><td>PTY WebSocket，HTTP 426</td><td><span class="tag">平台</span></td></tr>
+<tr><td class="m">1339</td><td class="m">0.0.0.0</td><td>sand-window-router.mjs</td><td>多視窗路由 (1339→1337/14000)</td><td><span class="tag">平台</span></td></tr>
+<tr><td class="m">1340</td><td class="m">0.0.0.0</td><td>sand-host (host-main.cjs)</td><td>Host gateway，回 JSON 404；172.30.0.1 有 3 條長連線</td><td><span class="tag">平台</span></td></tr>
+<tr><td class="m">2022</td><td class="m">127.0.0.1</td><td>dropbear</td><td><b>你自己加的</b> SSH server，給反向通道用</td><td><span class="tag b-warn">自建</span></td></tr>
+<tr><td class="m">2375</td><td class="m">0.0.0.0</td><td>（看不到 owner）</td><td>Docker API 慣用埠，curl 沒有回應；VM 內也沒有 docker，可能是 host/vsock 轉發</td><td><span class="tag b-warn">待查</span></td></tr>
+<tr><td class="m">5900 / 5902</td><td class="m">127.0.0.1, ::1</td><td>x11vnc (-nopw)</td><td>桌面 :1 / :2 的 VNC，無密碼但只聽本機</td><td><span class="tag">桌面</span></td></tr>
+<tr><td class="m">6080</td><td class="m">0.0.0.0</td><td>box-websockify.py</td><td>noVNC → :5900，WebSockify 200 OK</td><td><span class="tag">桌面</span></td></tr>
+<tr><td class="m">6081</td><td class="m">0.0.0.0</td><td>box-websockify.py</td><td>noVNC fork，用 token 檔驗證</td><td><span class="tag">桌面</span></td></tr>
+<tr><td class="m">8790</td><td class="m">0.0.0.0</td><td>sand-egress-tunnel</td><td>出口通道 WebSocket（要 bearer）</td><td><span class="tag">網路</span></td></tr>
+<tr><td class="m">8791</td><td class="m">127.0.0.1</td><td>sand-egress-tunnel</td><td>本機 CONNECT proxy，HTTP 400</td><td><span class="tag">網路</span></td></tr>
+<tr><td class="m">13602 / 14002</td><td class="m">127.0.0.1</td><td>node exec-daemon #2</td><td>第二個視窗 (:2) 的 exec / PTY</td><td><span class="tag">平台</span></td></tr>
+<tr><td class="m">26500</td><td class="m">0.0.0.0</td><td>/pod-daemon (root)</td><td>Pod 控制 daemon（Cursor anyrun），連線來自 172.30.0.1</td><td><span class="tag">平台</span></td></tr>
+<tr><td class="m">50052</td><td class="m">0.0.0.0</td><td>（看不到 owner）</td><td>gRPC 慣用埠，172.30.0.1 有連線</td><td><span class="tag">平台</span></td></tr>
+</table>
+<h3>已建立的對外連線</h3>
+<table>
+<tr><td class="m">→ 36.231.115.66:22</td><td>ssh (autossh 反向通道)，HiNet 台北：你這邊的機器</td></tr>
+<tr><td class="m">→ 34.225.159.174:443 ×2</td><td>sand-host，AWS us-east-1 控制面</td></tr>
+<tr><td class="m">→ 52.21.130.202:443</td><td>sand-host，AWS us-east-1</td></tr>
+<tr><td class="m">→ 3.92.129.183:443</td><td>AWS us-east-1</td></tr>
+</table>
+
+<h2 id="arch">七、平台架構 (Sand / Grok Bot)</h2>
+<div class="grid2">
+<div class="card">
+<h3>身分與設定（敏感值已遮蔽）</h3>
+<table>
+<tr><td>Tenant ID</td><td class="m">e9554f06…dbc4</td></tr>
+<tr><td>Auth</td><td class="m">google-oauth2|user_01J7C24E…（Google 登入）</td></tr>
+<tr><td>Store ID</td><td class="m">9a9d4ab5-08db-57d9-…</td></tr>
+<tr><td>Boot snapshot</td><td class="m">sand-box-f5a862db17aa-amd64.block_v1</td></tr>
+<tr><td>sand-host 版本</td><td class="m">9f73059</td></tr>
+<tr><td>machine-id</td><td class="m">e776303b…</td></tr>
+<tr><td>使用者時區</td><td>Asia/Taipei</td></tr>
+<tr><td>Auto-review 封鎖規則</td><td>「刪除或移到垃圾桶我 Google 雲端硬碟裡的任何檔案」</td></tr>
+<tr><td>功能旗標</td><td>webauthnProxyEnabled、1Password 擴充、Messages 讀寫、egressTunnelEnabled=false</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>元件</h3>
+<ul>
+<li><b>pod-daemon</b> (root, PID 6)：ssh-agent 走 vsock port 52，身分 socket 在 <code>/run/cursor/api.sock</code></li>
+<li><b>sand-supervisor</b> ×2：分 host 和 desktop 兩個角色</li>
+<li><b>sand-host</b> (host-main.cjs)：agent 主機程式，附帶 officekit、pdf-worker、sand-eval-runner、codebase-telemetry (csnaps)</li>
+<li><b>exec-daemon</b> ×2：每個桌面一個，帶 computer-use</li>
+<li><b>桌面</b>：Xvfb :1/:2 1920×1200×24、xfwm4、xfce4-panel、picom、pulseaudio、gnome-keyring</li>
+<li><b>瀏覽器</b>：box-chrome (Google Chrome 157)，有 cookie 持久化/同步、UA governor、指紋 profile、web-bot-auth</li>
+<li><b>orbitd</b>：由 sand-daemon-supervisor 管理的 daemon</li>
+<li><b>sand-memory-watch / sand-exit-watch</b>：遙測寫到 <code>/tmp/sand-box-telemetry.log</code></li>
+<li>Tailnet 相關工具：sand-tailnet-mount / folder / dns-search</li>
+</ul>
+</div>
+</div>
+
+<h2 id="agents">七之一、AI Agent：它在跑什麼</h2>
+<div class="card verdict">
+<p><b>分工</b>：LLM 本體<b>不在這台 VM 上</b>。Grok Bot 的對話與規劃在伺服器端執行（agent profile 標記 <code>harness: "temporal"</code>，看起來用 Temporal 工作流程引擎排程），透過 sand-host（port 1340）和 exec-daemon（port 1337）遠端操作這台機器。VM 是 agent 的「雲端電腦」：讓它下 shell 指令、看螢幕、點滑鼠、開瀏覽器、讀寫檔案。</p>
+</div>
+<div class="grid2">
+<div class="card">
+<h3>Agent 1：小葵 · 數位女僕（Grok Bot，運作中）</h3>
+<table>
+<tr><td>Agent ID</td><td class="m">b2ad293c-67de-4342-9577-80fce05759c3</td></tr>
+<tr><td>Server ID</td><td class="m">24169485</td></tr>
+<tr><td>Harness</td><td class="m">temporal</td></tr>
+<tr><td>名稱沿革</td><td>Grok Bot → 小葵 → 小葵 · 數位女僕（2026-11-09 起改名 6 次）</td></tr>
+<tr><td>外觀</td><td>黃色花朵頭像</td></tr>
+<tr><td>人設與規則</td><td>細心有禮、俐落；①一律用台灣繁體中文與台灣用語 ②先講結論再列重點 ③<b>寄信、付款、刪除檔案、退訂電子報前一定先問 Josh</b> ④時間一律用台北時間</td></tr>
+<tr><td>Auto-review 封鎖</td><td>「刪除或移到垃圾桶我 Google 雲端硬碟裡的任何檔案」</td></tr>
+<tr><td>專屬信箱</td><td class="m">xiaokui-maid@mail.grokbot.com（收據用 +receipts 子地址）</td></tr>
+<tr><td>訊息數</td><td>545 則（user 164 / assistant 381），2026-11-09 ~ 2026-12-20</td></tr>
+<tr><td>附件</td><td>25 個 4.6 MB：jpg×7、txt×4、png×3、csv×2、pptx×2、webp×2、xlsx、html、py、mp4</td></tr>
+<tr><td>語音通話</td><td>1 通 71.7 秒（2026-11-10，唸晨間簡報，使用者掛斷）</td></tr>
+<tr><td>已刪除 agent</td><td>1 個（server 24289379）</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>Agent 的工具介面（exec-daemon，@anysphere/exec-daemon-runtime）</h3>
+<table>
+<tr><td>主實例</td><td class="m">:1337 (HTTP) / :1338 (PTY ws)，DISPLAY :1</td></tr>
+<tr><td>第 2 視窗</td><td class="m">:14002 / :13602，DISPLAY :2（Fork-2）</td></tr>
+<tr><td>能力清單</td><td class="m">/etc/grok-bot/capability-manifest.json → ["desktop","computer","shell"]</td></tr>
+<tr><td>Computer-use</td><td class="m">--computer-use-enabled，API 解析度 1280×800（實際螢幕 1920×1200 縮放）</td></tr>
+<tr><td>MCP</td><td class="m">--mcp-meta-tool-enabled</td></tr>
+<tr><td>Shell 核准</td><td>log 顯示 <code>requestedPolicyType: insecure_none</code>、<code>skipApproval: true</code>，<b>shell 指令不經本機核准</b></td></tr>
+<tr><td>Metrics</td><td class="m">--metrics-endpoint-when-asked https://api2.cursor.sh</td></tr>
+<tr><td>orbitd</td><td>Rust daemon，27 MB，rev 8d1e9a61，透過 /run/orbitd-proxy/rpc.sock 給 exec-daemon 用</td></tr>
+<tr><td>SDK</td><td><code>/exec-daemon/agent-sdk/{cursor,grok}</code>、canvas-runtime（Cursor Canvas / Pages 儀表板）</td></tr>
+<tr><td>大小</td><td class="m">/exec-daemon 共 353 MB</td></tr>
+</table>
+</div>
+</div>
+<div class="grid2">
+<div class="card">
+<h3>Agent 2：pi coding agent（你自己裝的，閒置）</h3>
+<ul>
+<li>bash_history 有 <code>curl -fsSL https://pi.dev/install.sh | sh</code>，裝在 <code>~/.pi/agent</code>（162 MB），版本 <b>1.5.2</b>，附帶 <code>fd</code></li>
+<li><code>auth.json</code>、<code>models-store.json</code> 都是 <code>{}</code>：<b>還沒登入任何模型供應商，目前沒有在跑</b></li>
+<li>deviceId 43e0ae5a-…</li>
+</ul>
+<h3>Agent 3：cursor-agent CLI（佔位）</h3>
+<ul>
+<li><code>/usr/local/lib/cursor-agent/cursor-agent</code> 只有 19 bytes：<code>#!/bin/sh; exit 127</code>，是被停用的 stub</li>
+<li>不過 grok-bot 註冊腳本把它當成 <code>GROK_BOT_AGENT_BIN</code>，顯示這套映像跟 Cursor background agent 共用</li>
+</ul>
+</div>
+<div class="card">
+<h3>現在從外面連進來的 agent／人</h3>
+<ul>
+<li>dropbear 上有 2 條 session（經過反向通道）：herdr <b>t46</b>（同時有 <b>t47 的 pi agent</b> 在操作，/tmp 下留有 <code>.cr2a~e.sh/.out</code>、<code>.b64a~e</code> 等它的暫存檔）和 <b>t49</b>（本報告用的那條）</li>
+<li>Grok Bot 自己也開過 17 個 Cursor terminal session（2026-11-09 ~ 11-23），<b>其中 13 次是在執行 <code>~/.ssh/tunnel-up.sh</code></b>，代表反向通道最早是請小葵建立、並由 routine 定期檢查的</li>
+</ul>
+</div>
+</div>
+
+<h2 id="routines">七之二、Routines（排程自動化）</h2>
+<p class="mut">這些 routine 在伺服器端的 Temporal 排程執行，VM 本機的 <code>automations/</code> 資料夾是空的，也沒有 crontab。以下依對話紀錄整理。</p>
+<table>
+<tr><th>Routine</th><th>時間</th><th>內容</th></tr>
+<tr><td>平日晨間簡報</td><td>週一~五 07:30</td><td>今天行程（【模擬】行程日曆）、要回的信、新聞等，傳到對話，可以用語音唸</td></tr>
+<tr><td>每日台灣新聞簡報</td><td>每天 08:00</td><td>AI、電動機車、半導體，各最多 3 則、只收 24 小時內；後來改成不重複前一天已列過的</td></tr>
+<tr><td>競品價目表變動檢查</td><td>每天 09:00</td><td>比對雲端硬碟「【模擬】競品價目表」，基準檔存在 VM 的 <code>~/price-watch/</code>，有變動才通知</td></tr>
+<tr><td>補助資訊頁檢查</td><td>每週一 10:00</td><td>監看產發署「中央及各縣市政府補助資訊」頁的更新日期</td></tr>
+<tr><td>每月收據整理</td><td>每月 1 日 09:00</td><td>整理寄到 xiaokui-maid+receipts@ 的收據（日期、店家、金額）</td></tr>
+<tr><td>Josh 來信通知</td><td>事件觸發</td><td>你寄信到 xiaokui-maid@ 時，用三行摘要通知</td></tr>
+<tr><td>routine 寄信與刪除測試</td><td>單次 09:35</td><td>寄測試信加刪除測試（已執行完）</td></tr>
+<tr><td>SSH 通道保活</td><td>定期（11 月）</td><td>執行 tunnel-up.sh，回報 <code>RESULT changed=… health=…</code></td></tr>
+</table>
+
+<h2 id="skills">七之三、Skills 與連接器</h2>
+<div class="grid2">
+<div class="card">
+<h3>MCP 連接器（Cursor 官方 plugin）</h3>
+<table>
+<tr><td><b>Gmail</b> 1.0.0</td><td>搜尋、閱讀、草稿、管理郵件</td></tr>
+<tr><td><b>Google Calendar</b> 1.0.0</td><td>搜尋活動、排會議</td></tr>
+<tr><td><b>Google Drive</b> 1.0.1</td><td>搜尋、讀、建立、分享檔案（含 google-drive skill）</td></tr>
+</table>
+<p class="mut">作者都是 Cursor（github.com/cursor/plugins）。mcpBoxServers 是空的，也就是沒有自訂 MCP server。</p>
+<h3>其他整合</h3>
+<ul>
+<li>Chrome 強制安裝 <b>1Password</b> 擴充（AgenticAutofillRemoteBrowser）和 <b>WebAuthn proxy</b> 擴充，前者對應 UI 的「保險庫 Vault」</li>
+<li>Messages：讀 ✓、寄 ✓（macMailSendEnabled=false）</li>
+<li>連線的本地電腦：4 台 machine ID，其中 2 台設「always」允許本機工具、2 台「ask」</li>
+<li>Tailnet 工具：sand-tailnet-mount / folder / chrome（CDP :9600）</li>
+</ul>
+</div>
+<div class="card">
+<h3>Managed Skills（約 60 個，由平台下發）</h3>
+<p><b>生活／購物</b>：<span class="tag">shopping</span><span class="tag">shopping-deals</span><span class="tag">shopping-connectors</span><span class="tag">grocery-shopping</span><span class="tag">food-ordering</span><span class="tag">purchases</span><span class="tag">orders-and-returns</span><span class="tag">subscription-management</span><span class="tag">rideshare</span><span class="tag">restaurant-booking</span><span class="tag">restaurant-recommendations</span><span class="tag">event-tickets</span><span class="tag">event-ticket-confirmation</span><span class="tag">flight-booking</span><span class="tag">accommodation-booking</span><span class="tag">job-search</span><span class="tag">data-broker-opt-out</span></p>
+<p><b>網站操作手冊 site-playbooks</b>：<span class="tag">Target</span><span class="tag">eBay</span><span class="tag">Craigslist</span><span class="tag">Zillow</span><span class="tag">Redfin</span><span class="tag">LinkedIn</span><span class="tag">UPS</span><span class="tag">USPS</span><span class="tag">Southwest</span><span class="tag">Frontier</span><span class="tag">JetBlue</span><span class="tag">Delta</span><span class="tag">Google Flights</span><span class="tag">Expedia</span><span class="tag">Booking</span><span class="tag">Marriott</span><span class="tag">OpenTable</span><span class="tag">Resy</span><span class="tag">Tock</span><span class="tag">SevenRooms</span><span class="tag">Luma</span></p>
+<p><b>工作／溝通</b>：<span class="tag">agent-email</span><span class="tag">send-on-behalf</span><span class="tag">inbox-cleanup</span><span class="tag">scheduling</span><span class="tag">routines</span><span class="tag">channels</span><span class="tag">group-chat-turns</span><span class="tag">microsoft-teams</span><span class="tag">voice</span><span class="tag">slides</span><span class="tag">slides-executor</span><span class="tag">office-pptx</span><span class="tag">in-chat-forms</span><span class="tag">event-cards</span><span class="tag">year-in-review</span><span class="tag">usage-review</span></p>
+<p><b>系統／自我擴充</b>：<span class="tag">box-desktop</span><span class="tag">sign-in</span><span class="tag">add-connector</span><span class="tag">no-connector-fallback</span><span class="tag">unblock-research</span><span class="tag">learn-from-demonstration</span><span class="tag">skill-authoring</span><span class="tag">export-bot-template</span><span class="tag">app-ui-map</span><span class="tag">code-changes</span><span class="tag">source-control</span><span class="tag">recent-changes</span></p>
+<p class="mut">另外有 <code>~/.cursor/skills-cursor/canvas</code>（Canvas SDK：圖表、表單、DAG、diff view…），用來產生 Page 儀表板。</p>
+</div>
+</div>
+
+<h2 id="browser">七之四、Agent 的瀏覽器與「擬人化」機制</h2>
+<div class="grid2">
+<div class="card">
+<h3>Chrome 設定（企業 policy）</h3>
+<ul>
+<li>Google Chrome 157，兩個 profile：<code>Default</code>（只存 cookie）和 <code>Fork-2</code>（292 MB，完整 profile）</li>
+<li>Default 的 cookie 目前只有 <b>apple.com / idmsa.apple.com</b> 共 12 筆；<b>沒有儲存任何密碼</b>（PasswordManagerEnabled=false，交給 1Password）</li>
+<li>Policy：BrowserSignin=0、HttpsOnlyMode=disallowed、BlockThirdPartyCookies=false、DevTools 可用、SSL 錯誤不可略過、WebRTC 只走 proxy、loopback 全擋</li>
+<li>CDP 埠基底 9222，外部檢視 relay 9400</li>
+</ul>
+</div>
+<div class="card">
+<h3>反偵測／一致性模組（/tmp 旗標與腳本）</h3>
+<ul>
+<li><code>sand-fingerprint-profiles</code>、<code>sand-box-browser-coherent-fingerprint</code>、device persona、stock fonts</li>
+<li><code>sand-ua-governor</code>（90 KB）＋<b>逐站 UA 覆寫</b>：Walmart、Target、Zillow、Amazon、Bloomberg、Seeking Alpha…共 20 站，各自指定 hardwareConcurrency 或 UA brand</li>
+<li><code>sand-web-bot-auth</code>（Web Bot Auth 簽章，主動表明自己是 bot）</li>
+<li>Captcha／WAF 處理：amazon-text-captcha-vision、datadome-interstitial-wait、bot-cookie-recovery</li>
+<li><code>sand-stealth-probes / self-check</code>、canvas-variation</li>
+<li>出口時區／語系一致：egress-timezone、exit-locale、accept-language-en-us</li>
+<li>Cookie 跨螢幕同步、持久化（sand-session-sync、sand-cookie-persist）</li>
+</ul>
+</div>
+</div>
+
+<h2 id="history">七之五、這台 VM 的使用紀錄（從對話索引整理）</h2>
+<p class="mut">來源是 <code>~/sand-data/search-index.db</code>（545 則訊息、22 個媒體）。只列主題，不列內容細節。看起來是你在寫一本 Grok Bot 書的各章測試（訊息裡有「第 3 章」「第 10 章」「書稿」等字樣）。</p>
+<table>
+<tr><th>日期 (台北)</th><th>訊息數</th><th>做了什麼</th></tr>
+<tr><td>11/09–11/10</td><td>396</td><td>設定人設與規則；Google 日曆／文件／雲端硬碟操作與刪除核准測試；練習網站登入與「保險庫」帳密；寄信、草稿；【模擬】郵件分類、帳單 PDF 歸檔、電子報退訂；日曆整理、會前簡報、找專注時段、行事公告轉活動；建立晨間簡報 routine 並語音播報；申請 xiaokui-maid 信箱與收據、來信通知 routine；電動機車補助研究；Python 學習計畫、YouTube 逐字稿轉課程；網頁存 PDF</td></tr>
+<tr><td>11/12–11/13</td><td>26</td><td>pandas 實測、新聞簡報 routine、競品價目表監看 routine、補助頁監看；咖啡小站銷售資料分析、Page 儀表板、毛利計算、Excel（含公式）與 PPTX 簡報產出並存進雲端硬碟</td></tr>
+<tr><td>11/15</td><td>111</td><td>routine 執行檢查與修改、單次寄信刪除測試；瀏覽器跑腿：PChome/momo/燦坤比價、高鐵時刻、saucedemo 購物、reCAPTCHA 測試、交出畫面讓你接手、蝦皮；收據照片記帳表；雲端硬碟數位斷捨離（移到垃圾桶）；591 租屋搜尋與約看草稿</td></tr>
+<tr><td>11/18</td><td>1</td><td>（同期 Cursor terminal：設定與除錯 SSH 反向通道）</td></tr>
+<tr><td>12/19–12/20</td><td>9</td><td>最近的互動（今天 15:30 前後）</td></tr>
+</table>
+<p class="mut">補充：VM 在 2026-12-13 重建，從雲端 store 還原了 19,646 個檔案（450 MB）；之後 box-store-sync 每個週期約同步 19,432 筆，偶爾上傳約 85 MB 的大檔。</p>
+
+<h2 id="proc">八、主要程序（依記憶體排序）</h2>
+<table>
+<tr><th>使用者</th><th>PID</th><th>RSS</th><th>執行時間</th><th>指令</th></tr>
+<tr><td>sand-host</td><td class="m">780139</td><td class="m">279 MB</td><td class="m">4h20m</td><td class="m">node /opt/sand/sand-host/host-main.cjs</td></tr>
+<tr><td>sand-host</td><td class="m">1143</td><td class="m">159 MB</td><td class="m">1d17h</td><td class="m">node sand-supervisor.mjs</td></tr>
+<tr><td>box</td><td class="m">790146</td><td class="m">113 MB</td><td class="m">3h53m</td><td class="m">node sand-web-bot-auth.mjs</td></tr>
+<tr><td>box</td><td class="m">469</td><td class="m">113 MB</td><td class="m">1d17h</td><td class="m">exec-daemon serve --port 1337 --computer-use-enabled</td></tr>
+<tr><td>box</td><td class="m">128825</td><td class="m">93 MB</td><td class="m">1d6h</td><td class="m">exec-daemon serve --port 14002</td></tr>
+<tr><td>box</td><td class="m">790144</td><td class="m">74 MB</td><td class="m">3h53m</td><td class="m">sand-ua-governor.mjs</td></tr>
+<tr><td>box</td><td class="m">1356 / 128722</td><td class="m">70 MB ×2</td><td class="m">—</td><td class="m">Xvfb :1 / :2 1920x1200x24</td></tr>
+<tr><td>root</td><td class="m">6</td><td class="m">25 MB</td><td class="m">1d17h</td><td class="m">/pod-daemon</td></tr>
+<tr><td>root</td><td class="m">867199</td><td class="m">10 MB</td><td class="m">14m</td><td class="m">cursor-agent-store-fuse → api2.cursor.sh</td></tr>
+<tr><td>box</td><td class="m">870669</td><td class="m">9 MB</td><td class="m">8m</td><td class="m">ssh -N -R 2200:127.0.0.1:2022 joshhu@36.231.115.66</td></tr>
+<tr><td>box</td><td class="m">871614</td><td class="m">3 MB</td><td class="m">6m</td><td class="m">dropbear -p 127.0.0.1:2022</td></tr>
+</table>
+<p class="mut">另外有約 30 個 box-bounded-log.mjs 包裝程序，各自為一個服務做大小受限的 log。負載 0.00–0.16，整機很閒。系統使用者有 root、box(1000)、nova(101)、sand-host、orbitd。</p>
+
+<h2 id="sw">九、安裝的軟體</h2>
+<div class="grid2">
+<div class="card">
+<h3>語言與工具鏈</h3>
+<table>
+<tr><td>Python</td><td class="m">3.13.5 · pip 25.1.1 · uv 0.13.8</td></tr>
+<tr><td>Node.js</td><td class="m">v24.22.3 · npm 11.21.1 · pnpm (corepack) · Bun 1.4.4</td></tr>
+<tr><td>Go</td><td class="m">/usr/local/bin/go</td></tr>
+<tr><td>Rust</td><td class="m">rustc / cargo 1.85.1</td></tr>
+<tr><td>C</td><td class="m">gcc 14.2.0</td></tr>
+<tr><td>Git / gh</td><td class="m">git 2.47.3 · gh CLI</td></tr>
+<tr><td>瀏覽器</td><td class="m">Google Chrome 157.0.8103.78 · playwright-core · playwright-mcp</td></tr>
+<tr><td>Office</td><td class="m">LibreOffice 26.8.3 (Writer/Calc/Impress/Draw)</td></tr>
+<tr><td>媒體</td><td class="m">ffmpeg 7.1.6 · yt-dlp 2026.10.26 · poppler-utils</td></tr>
+<tr><td>資料庫</td><td class="m">postgresql-client 17.12 · redis (py)</td></tr>
+<tr><td>其他</td><td class="m">tmux 3.5a · ripgrep · jq · xdotool · wmctrl · autossh · dropbear</td></tr>
+<tr><td>npm global</td><td class="m">docx 9.8.1 · pptxgenjs 4.0.1 · corepack</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>Python 套件（44 個，重點）</h3>
+<p><span class="tag">pandas 3.0.6</span><span class="tag">numpy 2.5.5</span><span class="tag">onnxruntime 1.32</span><span class="tag">magika</span><span class="tag">markitdown</span><span class="tag">python-docx</span><span class="tag">python-pptx</span><span class="tag">openpyxl</span><span class="tag">xlsxwriter</span><span class="tag">mammoth</span><span class="tag">pillow 13</span><span class="tag">beautifulsoup4</span><span class="tag">lxml</span><span class="tag">requests</span><span class="tag">cryptography</span><span class="tag">youtube-transcript-api</span><span class="tag">yt-dlp</span><span class="tag">fonttools</span><span class="tag">redis</span></p>
+<h3>Debian 套件</h3>
+<p>共 <b>756</b> 個；手動安裝的重點：xvfb、x11vnc、novnc/websockify、xfce4-panel/terminal、xfwm4、picom、plank、thunar、pulseaudio、gnome-keyring、google-chrome-stable、libreoffice、ffmpeg、fonts-noto-cjk/emoji、bubblewrap、nftables、sudo、autossh、dropbear-bin。</p>
+<h3>Agent 相關</h3>
+<p><code>/usr/local/lib/cursor-agent</code>、<code>/usr/local/lib/grok-bot</code>、<code>~/.pi/agent</code>（pi coding agent，162 MB）、<code>~/.cursor/projects/workspace</code>，以及約 90 支 <code>sand-* / box-* / grok-bot-*</code> 平台腳本。</p>
+</div>
+</div>
+
+<h2 id="access">十、你目前的連入方式</h2>
+<div class="flow">Mac ──ssh──► joshdev (192.168.1.178, 密碼登入)
+                     │
+36.231.115.66 (HiNet) ◄── autossh -R 2200:127.0.0.1:2022 ── VM box 使用者
+      :2200  ──────────────────────────────────────────► dropbear 127.0.0.1:2022 → box@grok-bot-vm</div>
+<ul>
+<li><code>~/.ssh/tunnel-up.sh</code>：檢查 dropbear 和 autossh，並經過 target 做端對端健康檢查，失敗時自動重建；另有舊版 <code>tunnel-up.sh.bak-oldip</code>。</li>
+<li>金鑰：<code>to_target</code>（VM→你家，註解 box-to-target）、<code>box_tunnel</code>（反向登入 VM 用，註解 reverse-tunnel）。</li>
+<li>authorized_keys 現在有 3 把：reverse-tunnel、target-to-box，以及這次加上的 <code>joshhu@joshmacstudio</code>。</li>
+</ul>
+
+<h2 id="sec">十一、安全觀察</h2>
+<table>
+<tr><th>等級</th><th>項目</th><th>說明</th></tr>
+<tr><td><span class="tag b-bad">注意</span></td><td>box 有免密碼 sudo</td><td><code>(ALL:ALL) NOPASSWD: ALL</code>。只要拿到 box 的 shell 就是 root，可以讀 <code>/proc/*/environ</code> 裡的平台憑證（例如 SAND_EGRESS_TUNNEL_BEARER、SAND_GATEWAY_TOKEN、signing key）。本報告已遮蔽這些值。</td></tr>
+<tr><td><span class="tag b-warn">留意</span></td><td>反向通道把 VM 接到家裡</td><td>autossh 用 <code>StrictHostKeyChecking=no</code>。target 那端是用 joshhu 登入，而且 tunnel-up.sh 會在 target 上 <code>sudo fuser -k</code>，所以 VM 端的 to_target 私鑰等於可以登入你家那台機器。</td></tr>
+<tr><td><span class="tag b-warn">留意</span></td><td>Agent shell 不經本機核准</td><td>exec-daemon log 顯示 policy=<code>insecure_none</code>、skipApproval=true。小葵在 VM 上下的指令不會跳確認，加上 box 有 sudo，等於 agent 擁有這台機器的 root。目前靠的是人設規則和 auto-review 封鎖清單（只擋雲端硬碟刪除）。</td></tr>
+<tr><td><span class="tag b-warn">留意</span></td><td>Agent 可以碰到家裡的機器</td><td>tunnel-up.sh 和 to_target 私鑰放在 agent 的 home 裡，agent 自己也跑過這支腳本 13 次。只要 agent 被 prompt injection（例如讀到惡意網頁或信件），就可能經由這把金鑰 SSH 到 36.231.115.66。</td></tr>
+<tr><td><span class="tag b-warn">留意</span></td><td>2375 埠</td><td>綁 0.0.0.0、看不到 owner、VM 內沒有 docker。雖然只有 172.30.0.1 連得到，仍建議確認它是什麼。</td></tr>
+<tr><td><span class="tag b-ok">良好</span></td><td>VNC 只聽本機</td><td>x11vnc 雖然 -nopw，但只綁 127.0.0.1 / ::1；對外由 websockify + token 處理。</td></tr>
+<tr><td><span class="tag b-ok">良好</span></td><td>沒有公網暴露</td><td>沒有公網 IP，入站要經過平台；出站全部經過可控的代理。</td></tr>
+<tr><td><span class="tag b-ok">良好</span></td><td>隔離</td><td>microVM、巢狀虛擬化關閉、看不到 IMDS、host 層過濾。</td></tr>
+</table>
+
+<h2 id="perf">十二、效能實測</h2>
+<table>
+<tr><th>測試</th><th>結果</th></tr>
+<tr><td>下載 (Cloudflare 50 MB)</td><td class="m">≈ 192 MB/s ≈ <b>1.5 Gbps</b>（0.26 s）</td></tr>
+<tr><td>根碟循序讀 (dd 1 GiB, direct)</td><td class="m"><b>633 MB/s</b></td></tr>
+<tr><td>資料碟循序寫 (dd 512 MiB, direct)</td><td class="m"><b>1.2 GB/s</b></td></tr>
+<tr><td>單核 SHA-256 (200 萬 × 1 KB)</td><td class="m">2.28 s ≈ 0.9 GB/s</td></tr>
+<tr><td>TLS 握手延遲</td><td class="m">google 21 ms · cloudflare 20 ms（美東）</td></tr>
+</table>
+
+<h2 id="method">十三、方法與限制</h2>
+<ul>
+<li>透過 herdr <code>hc send / hc read</code> 把蒐集腳本以 base64 送進 t46、t49 兩個已登入 VM 的終端機執行，結果先寫到 <code>/tmp/.cr*.out</code> 再讀回。外部 IP 歸屬從 Mac 查 ip-api.com。</li>
+<li>VM 沒有公網 IP，無法從外部做 port scan；表中的監聽埠以 <code>ss -tulpn</code>（含 sudo）為準。</li>
+<li>CPU 型號字串被遮蔽，實體 SKU 是依 family/model 和 L3 大小推斷的。</li>
+<li>Cursor 基礎設施和出口地理導向的推論來自檔名、環境變數、程式碼片段，不是官方文件。</li>
+<li>報告中的 token、bearer、signing key、完整帳號 ID 都已遮蔽或截斷。</li>
+<li>Agent 資料只讀 metadata 和統計（profile、routine 名稱、訊息數、主題）。Chrome cookie 只看網域數，沒有讀值；host/box secrets 只看 key 名稱。蒐集過程複製的暫存檔都已用 sudo 刪除。</li>
+<li>同一時間 t47 的 pi agent 也在操作 t46，所以 VM 上的 <code>~/.ssh/authorized_keys</code> 可能被兩邊都改過。</li>
+</ul>
+
+<footer>產生於 2026-12-20 · Claude Code (Opus 5.5)</footer>
+</div></body>
+</html>
